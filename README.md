@@ -2,7 +2,7 @@
 
 End-to-end wholesale agricultural price analytics pipeline for Indian mandi markets (Agmarknet / `data.gov.in` schema), combining SQLite standardization, Pandas time-series cleaning, rolling Z-score and IQR anomaly detection, quarterly seasonality decomposition, and procurement comparison across Plotly, Tableau Public, and Excel.
 
-> **Interactive Dashboard**: Once GitHub Pages is enabled on `/docs`, view the live interactive Plotly dashboard at `https://yashvardhansahu3003.github.io/AgriPrice-Commodity-Volatility-Monitor/` (or open `reports/agriprice_dashboard.html` locally).
+> **Interactive Dashboard**: View the live interactive Plotly dashboard at [https://agriprice.dihh.in](https://agriprice.dihh.in) (or open `reports/agriprice_dashboard.html` locally).
 
 ## Visual Highlights
 
