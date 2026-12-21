@@ -5,7 +5,7 @@ from pathlib import Path
 
 import openpyxl
 
-from agriprice.config import EXPORTS_DIR, REPORTS_DIR, TABLEAU_DIR
+from agriprice.config import CHARTS_DIR, DOCS_DIR, EXPORTS_DIR, REPORTS_DIR, TABLEAU_DIR
 
 
 def test_generated_outputs_exist_and_have_expected_structure() -> None:
@@ -17,10 +17,19 @@ def test_generated_outputs_exist_and_have_expected_structure() -> None:
     assert summary["analytics"]["total_spikes_flagged"] > 0
 
     dashboard_path = REPORTS_DIR / "agriprice_dashboard.html"
-    assert dashboard_path.exists()
+    assert dashboard_path.exists(), "Run 'python -m agriprice.pipeline' before running export tests"
+    assert (DOCS_DIR / "index.html").exists(), "Run 'python -m agriprice.pipeline' to generate docs/index.html"
     html_text = dashboard_path.read_text(encoding="utf-8")
     assert "AgriPrice" in html_text
     assert "Plotly.newPlot" in html_text
+
+    for chart_name in (
+        "01_regional_dispersion.png",
+        "02_spike_monitor.png",
+        "03_quarterly_seasonality.png",
+        "04_volatility_risk_matrix.png",
+    ):
+        assert (CHARTS_DIR / chart_name).exists(), f"Missing {chart_name}; run 'python -m agriprice.pipeline'"
 
     xlsx_path = EXPORTS_DIR / "AgriPrice_Procurement_Workbook.xlsx"
     assert xlsx_path.exists()

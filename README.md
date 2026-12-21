@@ -2,6 +2,22 @@
 
 End-to-end wholesale agricultural price analytics pipeline for Indian mandi markets (Agmarknet / `data.gov.in` schema), combining SQLite standardization, Pandas time-series cleaning, rolling Z-score and IQR anomaly detection, quarterly seasonality decomposition, and procurement comparison across Plotly, Tableau Public, and Excel.
 
+> **Interactive Dashboard**: Once GitHub Pages is enabled on `/docs`, view the live interactive Plotly dashboard at `https://yashvardhansahu3003.github.io/AgriPrice-Commodity-Volatility-Monitor/` (or open `reports/agriprice_dashboard.html` locally).
+
+## Visual Highlights
+
+### 1. Regional Price Dispersion & IQR Bands
+![Regional Price Dispersion](reports/charts/01_regional_dispersion.png)
+
+### 2. State-Level Price Spike Monitor (Rolling Z-Score & IQR)
+![State Price Spike Monitor](reports/charts/02_spike_monitor.png)
+
+### 3. Quarterly Seasonality Decomposition (Q1–Q4)
+![Quarterly Seasonality Heatmap](reports/charts/03_quarterly_seasonality.png)
+
+### 4. Procurement Risk vs Cost Advantage Matrix
+![Volatility Risk Matrix](reports/charts/04_volatility_risk_matrix.png)
+
 ## Architecture & Pipeline
 
 ```text
@@ -27,9 +43,10 @@ Raw Agmarknet CSV (64,875 rows)
         │
         ▼
 [Interactive Outputs & Procurement Packs]
-  ├─ reports/agriprice_dashboard.html             (Self-contained Plotly dashboard)
-  ├─ exports/AgriPrice_Procurement_Workbook.xlsx  (5-sheet Excel workbook with live margin formulas)
-  └─ exports/tableau/                             (Star-schema CSV extracts + Tableau Public build guide)
+  ├─ reports/agriprice_dashboard.html & docs/index.html  (Plotly interactive dashboard)
+  ├─ reports/charts/*.png                                (High-DPI static charts for README)
+  ├─ exports/AgriPrice_Procurement_Workbook.xlsx         (5-sheet Excel workbook with live formulas)
+  └─ exports/tableau/                                    (Star-schema CSV extracts + Tableau guide)
 ```
 
 ## Key Findings (Jan 2024 – Sep 2026)
@@ -57,14 +74,18 @@ Raw Agmarknet CSV (64,875 rows)
 │   ├── etl.py                           # SQLite + Pandas cleaning & imputation pipeline
 │   ├── analytics.py                     # Rolling Z-score/IQR spike detector & seasonality decomposition
 │   ├── dashboard.py                     # Interactive Plotly HTML dashboard generator
+│   ├── export_charts.py                 # Static PNG chart exporter for README/reporting
 │   ├── export_excel.py                  # Formatted multi-sheet Excel procurement workbook
 │   ├── export_tableau.py                # Tableau Public CSV extract pack & build guide
 │   └── pipeline.py                      # End-to-end CLI entrypoint
+├── docs/
+│   └── index.html                       # GitHub Pages copy of interactive Plotly dashboard
 ├── exports/
 │   ├── AgriPrice_Procurement_Workbook.xlsx
 │   └── tableau/
 ├── reports/
 │   ├── agriprice_dashboard.html
+│   ├── charts/                          # PNG previews rendered in README
 │   └── pipeline_summary.json
 └── tests/
     ├── test_etl.py
@@ -78,10 +99,11 @@ Raw Agmarknet CSV (64,875 rows)
 # 1. Create virtual environment and install dependencies
 python3 -m venv .venv
 source .venv/bin/activate
+pip install --upgrade pip setuptools
 pip install -r requirements.txt
 pip install -e .
 
-# 2. Run the full ETL, anomaly detection, and export pipeline (generates raw CSV & SQLite DB)
+# 2. Run the full ETL, anomaly detection, and export pipeline (generates raw CSV, SQLite DB, charts, and dashboards)
 python -m agriprice.pipeline --regenerate-raw
 
 # 3. Run unit and integration tests
@@ -90,6 +112,6 @@ pytest -v
 
 ## Outputs
 
-- **Interactive Plotly Dashboard**: Open `reports/agriprice_dashboard.html` in any browser to filter commodities, inspect state price dispersion with IQR bands, review flagged Z-score/IQR spikes, and compare Q1–Q4 seasonality heatmaps.
+- **Interactive Plotly Dashboard**: Open `reports/agriprice_dashboard.html` locally (or visit the GitHub Pages URL) to filter commodities, inspect state price dispersion with IQR bands, review flagged Z-score/IQR spikes, and compare Q1–Q4 seasonality heatmaps.
 - **Excel Procurement & Margin Planner**: Open `exports/AgriPrice_Procurement_Workbook.xlsx` to model inter-state freight, gross spread, net margin %, and contract timing (`LOCK CONTRACT` / `OPPORTUNISTIC` / `HOLD / LOCAL`) using live formulas.
-- **Tableau Public Pack**: Load the four star-schema CSVs from `exports/tableau/` into Tableau Public following `exports/tableau/TABLEAU_GUIDE.md`.
+- **Tableau Public Pack**: Load the star-schema CSVs from `exports/tableau/` into Tableau Public following `exports/tableau/TABLEAU_GUIDE.md`.

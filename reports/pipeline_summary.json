@@ -32,6 +32,13 @@
       "fact_mandi_prices_clean.csv": 64004
     },
     "excel_workbook": "exports/AgriPrice_Procurement_Workbook.xlsx",
-    "plotly_dashboard": "reports/agriprice_dashboard.html"
+    "plotly_dashboard": "reports/agriprice_dashboard.html",
+    "github_pages_dashboard": "docs/index.html",
+    "static_charts": [
+      "reports/charts/01_regional_dispersion.png",
+      "reports/charts/02_spike_monitor.png",
+      "reports/charts/03_quarterly_seasonality.png",
+      "reports/charts/04_volatility_risk_matrix.png"
+    ]
   }
 }

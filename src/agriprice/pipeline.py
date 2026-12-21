@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 from typing import Dict
 
 from .analytics import run_analytics
-from .config import RAW_CSV_PATH, REPORTS_DIR, ROOT_DIR, ensure_directories
+from .config import DOCS_DIR, RAW_CSV_PATH, REPORTS_DIR, ROOT_DIR, ensure_directories
 from .dashboard import generate_plotly_dashboard
 from .etl import run_etl
+from .export_charts import generate_static_charts
 from .export_excel import export_excel_workbook
 from .export_tableau import export_tableau_pack
 from .generate_dataset import generate_raw_agmarknet_dataset
@@ -25,6 +27,9 @@ def run_full_pipeline(regenerate_raw: bool = False) -> Dict[str, object]:
     dashboard_path = generate_plotly_dashboard(
         etl_stats=etl_stats, analytics_stats=analytics_stats
     )
+    pages_path = DOCS_DIR / "index.html"
+    shutil.copy2(dashboard_path, pages_path)
+    chart_paths = generate_static_charts()
 
     summary: Dict[str, object] = {
         "etl": etl_stats,
@@ -33,6 +38,8 @@ def run_full_pipeline(regenerate_raw: bool = False) -> Dict[str, object]:
             "tableau_csv_rows": tableau_counts,
             "excel_workbook": str(excel_path.relative_to(ROOT_DIR)),
             "plotly_dashboard": str(dashboard_path.relative_to(ROOT_DIR)),
+            "github_pages_dashboard": str(pages_path.relative_to(ROOT_DIR)),
+            "static_charts": [str(p.relative_to(ROOT_DIR)) for p in chart_paths.values()],
         },
     }
     summary_path = REPORTS_DIR / "pipeline_summary.json"
