@@ -1,0 +1,37 @@
+{
+  "etl": {
+    "raw_rows": 64875,
+    "clean_rows": 64004,
+    "duplicates_removed": 871,
+    "taxonomy_aliases_resolved": 12089,
+    "unit_mismatches_converted": 7458,
+    "min_max_swaps_repaired": 1403,
+    "modal_imputed_midpoint": 3684,
+    "modal_imputed_bound": 0,
+    "modal_imputed_series": 882,
+    "modal_imputed_total": 4566,
+    "state_daily_rows": 48607,
+    "distinct_states": 12,
+    "distinct_mandis": 36,
+    "distinct_commodities": 12
+  },
+  "analytics": {
+    "total_spikes_flagged": 1500,
+    "zscore_and_iqr_confirmed_spikes": 586,
+    "seasonality_rows": 48,
+    "comparator_state_commodity_pairs": 83,
+    "highest_regional_spread_commodity": "Onion",
+    "highest_regional_spread_pct": 23.94
+  },
+  "exports": {
+    "tableau_csv_rows": {
+      "fact_state_daily_prices.csv": 48607,
+      "fact_state_anomalies.csv": 1500,
+      "mart_quarterly_seasonality.csv": 48,
+      "mart_procurement_comparator.csv": 83,
+      "fact_mandi_prices_clean.csv": 64004
+    },
+    "excel_workbook": "exports/AgriPrice_Procurement_Workbook.xlsx",
+    "plotly_dashboard": "reports/agriprice_dashboard.html"
+  }
+}

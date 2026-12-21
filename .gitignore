@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+*.egg-info/
+dist/
+build/
+
+# Reproducible datasets and SQLite DB (generated via `python -m agriprice.pipeline --regenerate-raw`)
+data/raw/*.csv
+data/processed/*.csv
+data/*.db
+exports/tableau/fact_mandi_prices_clean.csv
+exports/tableau/fact_state_daily_prices.csv

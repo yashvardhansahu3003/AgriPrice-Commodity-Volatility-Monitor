@@ -1,0 +1,49 @@
+commodity,produce_category,quarter,avg_modal_qtl,seasonal_index,trend_mean_qtl,quarterly_volatility_cv,observation_days
+Garlic,Bulbs & Tubers,Q1,10555.53,1.0655,9905.08,14.51,799
+Garlic,Bulbs & Tubers,Q2,7619.61,0.7606,10014.55,10.39,788
+Garlic,Bulbs & Tubers,Q3,9409.99,0.931,10102.49,15.46,803
+Garlic,Bulbs & Tubers,Q4,12443.96,1.2429,10009.66,11.45,539
+Onion,Bulbs & Tubers,Q1,1917.39,0.7835,2448.67,15.78,1923
+Onion,Bulbs & Tubers,Q2,1919.84,0.7794,2464.36,16.36,1905
+Onion,Bulbs & Tubers,Q3,3046.24,1.229,2480.76,14.83,1885
+Onion,Bulbs & Tubers,Q4,2976.37,1.208,2465.83,13.61,1310
+Potato,Bulbs & Tubers,Q1,1456.59,0.8075,1802.28,8.96,1569
+Potato,Bulbs & Tubers,Q2,1720.99,0.947,1815.68,13.1,1547
+Potato,Bulbs & Tubers,Q3,2186.75,1.1944,1829.1,9.43,1586
+Potato,Bulbs & Tubers,Q4,1909.63,1.0512,1815.1,12.96,1085
+Paddy (Common),Cereals,Q1,2272.76,0.9315,2437.79,5.89,1261
+Paddy (Common),Cereals,Q2,2497.54,1.017,2453.29,6.69,1275
+Paddy (Common),Cereals,Q3,2642.81,1.0685,2470.9,5.99,1300
+Paddy (Common),Cereals,Q4,2413.81,0.983,2453.42,6.83,857
+Wheat,Cereals,Q1,2666.28,1.0803,2469.06,5.36,932
+Wheat,Cereals,Q2,2437.88,0.9787,2491.98,6.09,952
+Wheat,Cereals,Q3,2313.11,0.9211,2512.02,5.5,978
+Wheat,Cereals,Q4,2539.13,1.0198,2490.45,6.76,615
+Mustard Seed,Oilseeds & Spices,Q1,5678.16,1.0261,5534.92,8.12,1077
+Mustard Seed,Oilseeds & Spices,Q2,5083.28,0.9121,5574.68,6.83,1114
+Mustard Seed,Oilseeds & Spices,Q3,5474.74,0.9746,5619.09,8.46,1148
+Mustard Seed,Oilseeds & Spices,Q4,6056.68,1.0871,5573.71,7.14,760
+Soybean,Oilseeds & Spices,Q1,4153.23,0.9271,4473.31,6.37,628
+Soybean,Oilseeds & Spices,Q2,4852.95,1.0766,4499.98,6.27,643
+Soybean,Oilseeds & Spices,Q3,4857.34,1.0697,4533.27,6.21,660
+Soybean,Oilseeds & Spices,Q4,4175.44,0.9266,4498.91,6.6,423
+Turmeric (Finger),Oilseeds & Spices,Q1,14232.93,0.9736,14655.75,9.68,797
+Turmeric (Finger),Oilseeds & Spices,Q2,12819.33,0.8679,14813.53,7.23,815
+Turmeric (Finger),Oilseeds & Spices,Q3,15320.52,1.0271,14962.58,9.67,787
+Turmeric (Finger),Oilseeds & Spices,Q4,16693.23,1.1315,14792.05,7.33,542
+Arhar (Tur/Red Gram),Pulses,Q1,8955.12,0.9168,9777.28,6.94,622
+Arhar (Tur/Red Gram),Pulses,Q2,8984.42,0.9101,9882.79,8.18,647
+Arhar (Tur/Red Gram),Pulses,Q3,10805.49,1.0851,9968.42,7.01,637
+Arhar (Tur/Red Gram),Pulses,Q4,10744.13,1.0881,9882.86,7.36,440
+Bengal Gram (Chana),Pulses,Q1,6048.49,1.0704,5653.87,4.69,632
+Bengal Gram (Chana),Pulses,Q2,5307.44,0.9289,5717.75,5.09,660
+Bengal Gram (Chana),Pulses,Q3,5365.2,0.9287,5781.31,5.57,647
+Bengal Gram (Chana),Pulses,Q4,6120.23,1.072,5712.85,4.84,430
+Green Chilli,Vegetables,Q1,3638.02,0.7885,4610.62,11.09,1256
+Green Chilli,Vegetables,Q2,4919.32,1.0608,4634.07,14.11,1270
+Green Chilli,Vegetables,Q3,5632.59,1.2082,4658.83,9.48,1293
+Green Chilli,Vegetables,Q4,4375.69,0.9426,4639.37,13.66,894
+Tomato,Vegetables,Q1,1986.2,0.7165,2771.36,20.76,1598
+Tomato,Vegetables,Q2,3480.88,1.2551,2771.92,16.49,1596
+Tomato,Vegetables,Q3,3614.53,1.2986,2783.3,19.11,1582
+Tomato,Vegetables,Q4,2025.25,0.7298,2774.44,20.84,1100

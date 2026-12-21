@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agriprice"
+version = "1.0.0"
+description = "AgriPrice Regional Commodity Volatility & Anomaly Monitor for Indian Mandi Wholesale Markets"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "plotly>=5.18.0",
+    "openpyxl>=3.1.0",
+    "scipy>=1.10.0",
+    "statsmodels>=0.14.0",
+]
+
+[project.scripts]
+agriprice = "agriprice.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
